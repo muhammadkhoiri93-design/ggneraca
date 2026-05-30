@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Laba Rugi - Percetakan Pak Boss</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .header .subtitle {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Period Tabs */
+        .period-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .period-tab {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .period-tab:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .period-tab.active {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card.pendapatan {
+            border-left: 5px solid #28a745;
+        }
+
+        .card.hpp {
+            border-left: 5px solid #fd7e14;
+        }
+
+        .card.beban {
+            border-left: 5px solid #dc3545;
+        }
+
+        .card.laba {
+            border-left: 5px solid #007bff;
+        }
+
+        .card.rugi {
+            border-left: 5px solid #fd7e14;
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card .amount {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .card.pendapatan .amount {
+            color: #28a745;
+        }
+
+        .card.hpp .amount {
+            color: #fd7e14;
+        }
+
+        .card.beban .amount {
+            color: #dc3545;
+        }
+
+        .card.laba .amount {
+            color: #28a745;
+        }
+
+        .card.rugi .amount {
+            color: #dc3545;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .filter-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .filter-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            padding-bottom: 2px;
+        }
+
+        /* Report Section - SAK Format */
+        .report-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .report-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2em;
+        }
+
+        .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .report-header h2 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .report-header p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* SAK Table Style */
+        .sak-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sak-table th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 2px solid #dee2e6;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+        }
+
+        .sak-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .sak-table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .sak-table .item-label {
+            padding-left: 20px;
+        }
+
+        .sak-table .sub-item {
+            padding-left: 40px;
+            color: #666;
+        }
+
+        .sak-table .total-row {
+            font-weight: bold;
+            color: #333;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .sak-table .amount-col {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .sak-table .sub-total {
+            border-top: 2px solid #999;
+            border-bottom: 2px solid #999;
+            font-weight: bold;
+            background: #f8f9fa;
+        }
+
+        .sak-table .main-total {
+            border-top: 3px solid #667eea;
+            border-bottom: 3px solid #667eea;
+            font-weight: bold;
+            font-size: 1.1em;
+            background: #e7f3ff;
+        }
+
+        /* Margin Analysis */
+        .margin-analysis {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .margin-analysis h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .margin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .margin-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .margin-item .margin-label {
+            color: #666;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .margin-item .margin-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .margin-item .margin-value.good {
+            color: #28a745;
+        }
+
+        .margin-item .margin-value.warning {
+            color: #fd7e14;
+        }
+
+        .margin-item .margin-value.danger {
+            color: #dc3545;
+        }
+
+        /* Net Result */
+        .net-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+        }
+
+        .net-result.laba {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+
+        .net-result.rugi {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        }
+
+        .net-result .label {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .net-result .amount {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .net-result.laba .amount {
+            color: #155724;
+        }
+
+        .net-result.rugi .amount {
+            color: #721c24;
+        }
+
+        /* Expense Breakdown */
+        .expense-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .expense-category {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #dc3545;
+        }
+
+        .expense-category h4 {
+            color: #333;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .expense-category h4 .amount {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .expense-category ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .expense-category li {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            color: #666;
+            font-size: 0.9em;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .expense-category li:last-child {
+            border-bottom: none;
+        }
+
+        .expense-category li .pct {
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        /* Flash Messages */
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash-message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .flash-message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .flash-message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .flash-message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .flash-message .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            color: inherit;
+            opacity: 0.7;
+        }
+
+        .flash-message .close-btn:hover {
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-state .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .period-tabs {
+                flex-direction: column;
+            }
+
+            .filter-form {
+                flex-direction: column;
+            }
+
+            .sak-table {
+                font-size: 0.85em;
+            }
+
+            .sak-table th,
+            .sak-table td {
+                padding: 8px 10px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+            }
+            .header-actions,
+            .period-tabs,
+            .filter-section,
+            .btn,
+            .footer {
+                display: none !important;
+            }
+            .report-section,
+            .summary-cards,
+            .margin-analysis {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            <span>{{ message }}</span>
+                            <button class="close-btn" onclick="this.parentElement.remove()">×</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>📊 Laporan Laba Rugi</h1>
+                <div class="subtitle">Percetakan Pak Boss - Dimoro Group</div>
+                <div class="subtitle" style="font-size: 0.8em; color: #888;">
+                    Sesuai Standar Akuntansi Keuangan (SAK)
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="/tambah" class="btn btn-primary">➕ Tambah Transaksi</a>
+                <button onclick="window.print()" class="btn btn-success">🖨️ Cetak</button>
+                <a href="/export_laba_rugi" class="btn btn-success">📥 Export CSV</a>
+                <a href="/dashboard" class="btn btn-secondary">🏠 Dashboard</a>
+            </div>
+        </div>
+
+        <!-- Period Tabs -->
+        <div class="period-tabs">
+            <a href="?periode=harian&tahun={{ tahun }}&bulan={{ bulan }}" class="period-tab {% if periode == 'harian' %}active{% endif %}">📅 Harian</a>
+            <a href="?periode=bulanan&tahun={{ tahun }}" class="period-tab {% if periode == 'bulanan' %}active{% endif %}">📆 Bulanan</a>
+            <a href="?periode=triwulan&tahun={{ tahun }}" class="period-tab {% if periode == 'triwulan' %}active{% endif %}">📊 Triwulan</a>
+            <a href="?periode=tahunan" class="period-tab {% if periode == 'tahunan' %}active{% endif %}">📈 Tahunan</a>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="card pendapatan">
+                <h3>📈 Pendapatan Usaha</h3>
+                <div class="amount">Rp {{ "{:,.0f}".format(pendapatan) }}</div>
+            </div>
+            <div class="card hpp">
+                <h3>🏭 Harga Pokok Penjualan</h3>
+                <div class="amount">Rp {{ "{:,.0f}".format(hpp) }}</div>
+            </div>
+            <div class="card beban">
+                <h3>💸 Beban Usaha</h3>
+                <div class="amount">Rp {{ "{:,.0f}".format(beban) }}</div>
+            </div>
+            {% if laba_bersih >= 0 %}
+            <div class="card laba">
+                <h3>✅ Laba Bersih</h3>
+                <div class="amount">Rp {{ "{:,.0f}".format(laba_bersih) }}</div>
+            </div>
+            {% else %}
+            <div class="card rugi">
+                <h3>⚠️ Rugi Bersih</h3>
+                <div class="amount">Rp {{ "{:,.0f}".format(laba_bersih) }}</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h3>🔍 Filter Laporan</h3>
+            <form method="GET" action="/laba_rugi" class="filter-form">
+                <input type="hidden" name="periode" value="{{ periode }}">
+                {% if periode == 'harian' %}
+                <div class="filter-group">
+                    <label>Pilih Bulan:</label>
+                    <select name="bulan" onchange="this.form.submit()">
+                        {% for m in range(1, 13) %}
+                        <option value="{{ m }}" {% if m == bulan|int %}selected{% endif %}>
+                            {{ ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][m-1] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Pilih Tahun:</label>
+                    <select name="tahun" onchange="this.form.submit()">
+                        {% for y in available_years %}
+                        <option value="{{ y }}" {% if y == tahun %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% elif periode == 'bulanan' %}
+                <div class="filter-group">
+                    <label>Pilih Tahun:</label>
+                    <select name="tahun" onchange="this.form.submit()">
+                        {% for y in available_years %}
+                        <option value="{{ y }}" {% if y == tahun %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% elif periode == 'triwulan' %}
+                <div class="filter-group">
+                    <label>Pilih Tahun:</label>
+                    <select name="tahun" onchange="this.form.submit()">
+                        {% for y in available_years %}
+                        <option value="{{ y }}" {% if y == tahun %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+                <div class="filter-actions">
+                    <a href="?periode={{ periode }}" class="btn btn-secondary btn-sm">🔄 Reset</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Report Header -->
+        <div class="report-section">
+            <div class="report-header">
+                <h2>LAPORAN LABA RUGI</h2>
+                <p>
+                    <strong>Percetakan Pak Boss - Dimoro Group</strong><br>
+                    {% if periode == 'harian' %}
+                        Periode: {{ nama_bulan }} {{ tahun }}
+                    {% elif periode == 'bulanan' %}
+                        Periode: Tahun {{ tahun }}
+                    {% elif periode == 'triwulan' %}
+                        Periode: Triwulan Tahun {{ tahun }}
+                    {% else %}
+                        Periode: Tahunan (Semua Tahun)
+                    {% endif %}
+                </p>
+            </div>
+
+            <!-- SAK Format Income Statement -->
+            <table class="sak-table">
+                <thead>
+                    <tr>
+                        <th style="width: 60%;">Keterangan</th>
+                        <th style="width: 40%; text-align: right;">Jumlah (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- PENDAPATAN USAHA -->
+                    <tr class="total-row">
+                        <td class="item-label"><strong>PENDAPATAN USAHA</strong></td>
+                        <td class="amount-col" style="color: #28a745;">{{ "{:,.0f}".format(pendapatan) }}</td>
+                    </tr>
+                    {% for kat in kategori_pendapatan %}
+                    <tr>
+                        <td class="sub-item">├── {{ kat.nama }}</td>
+                        <td class="amount-col">{{ "{:,.0f}".format(kat.jumlah) }}</td>
+                    </tr>
+                    {% endfor %}
+                    
+                    <!-- HPP -->
+                    <tr class="sub-total">
+                        <td class="item-label"><strong>HARGA POKOK PENJUALAN (HPP)</strong></td>
+                        <td class="amount-col" style="color: #fd7e14;">({{ "{:,.0f}".format(hpp) }})</td>
+                    </tr>
+                    {% for kat in kategori_hpp %}
+                    <tr>
+                        <td class="sub-item">├── {{ kat.nama }}</td>
+                        <td class="amount-col">({{ "{:,.0f}".format(kat.jumlah) }})</td>
+                    </tr>
+                    {% endfor %}
+
+                    <!-- LABA KOTOR -->
+                    <tr class="main-total">
+                        <td class="item-label"><strong>LABA KOTOR</strong></td>
+                        <td class="amount-col" style="color: #007bff;">{{ "{:,.0f}".format(laba_kotor) }}</td>
+                    </tr>
+
+                    <!-- BEBAN USAHA -->
+                    <tr class="total-row">
+                        <td class="item-label"><strong>BEBAN USAHA</strong></td>
+                        <td class="amount-col" style="color: #dc3545;">({{ "{:,.0f}".format(beban) }})</td>
+                    </tr>
+                    
+                    <!-- Beban Operasional - Dirincikan -->
+                    {% for grup in beban_operasional %}
+                    <tr>
+                        <td class="sub-item" style="font-weight: 600; color: #555;">▸ {{ grup.nama }}</td>
+                        <td class="amount-col" style="color: #dc3545;">({{ "{:,.0f}".format(grup.jumlah) }})</td>
+                    </tr>
+                    {% for item in grup.rincian %}
+                    <tr>
+                        <td class="sub-item" style="padding-left: 60px;">├── {{ item.nama }}</td>
+                        <td class="amount-col">{{ "{:,.0f}".format(item.jumlah) }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% endfor %}
+
+                    <!-- Total Beban Usaha -->
+                    <tr class="sub-total">
+                        <td class="item-label"><strong>Total Beban Usaha</strong></td>
+                        <td class="amount-col" style="color: #dc3545;">({{ "{:,.0f}".format(beban) }})</td>
+                    </tr>
+
+                    <!-- LABA BERSIH USAHA -->
+                    <tr class="main-total">
+                        <td class="item-label"><strong>LABA BERSIH USAHA</strong></td>
+                        <td class="amount-col" style="color: {% if laba_bersih >= 0 %}#28a745{% else %}#dc3545{% endif %};">{{ "{:,.0f}".format(laba_bersih) }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Net Result -->
+            <div class="net-result {{ 'laba' if laba_bersih >= 0 else 'rugi' }}">
+                <span class="label">
+                    {% if laba_bersih >= 0 %}
+                        ✅ LABA BERSIH USAHA
+                    {% else %}
+                        ⚠️ RUGI BERSIH USAHA
+                    {% endif %}
+                </span>
+                <span class="amount">Rp {{ "{:,.0f}".format(laba_bersih) }}</span>
+            </div>
+        </div>
+
+        <!-- Detailed Expense Breakdown -->
+        <div class="report-section">
+            <h3>📋 Rincian Beban Usaha (Pengeluaran)</h3>
+            
+            {% if detail_pengeluaran and detail_pengeluaran|length > 0 %}
+            <table class="sak-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Kategori</th>
+                        <th>Deskripsi</th>
+                        <th style="text-align: right;">Jumlah (Rp)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in detail_pengeluaran %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ d['tanggal'] }}</td>
+                        <td>
+                            <span style="background: #e9ecef; padding: 3px 8px; border-radius: 4px; font-size: 0.85em;">
+                                {{ d['kategori'] }}
+                            </span>
+                        </td>
+                        <td>{{ d['deskripsi'] }}</td>
+                        <td style="text-align: right; color: #dc3545; font-weight: 600;">
+                            Rp {{ "{:,.0f}".format(d['jumlah']) }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <div class="icon">📭</div>
+                <p>Belum ada data pengeluaran untuk periode ini.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Expense Breakdown by Category -->
+        <div class="report-section">
+            <h3>📊 Analisis Beban per Kategori</h3>
+            <div class="expense-breakdown">
+                {% for grup in beban_operasional %}
+                <div class="expense-category">
+                    <h4>
+                        {{ grup.nama }}
+                        <span class="amount">Rp {{ "{:,.0f}".format(grup.jumlah) }}</span>
+                    </h4>
+                    <ul>
+                        {% for item in grup.rincian %}
+                        <li>
+                            {{ item.nama }}
+                            <span class="pct">{{ "(" }}{{ "{:.1f}".format((item.jumlah/beban*100) if beban > 0 else 0) }}%{{ ")" }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 Percetakan Pak Boss - Dimoro Group. Sistem Manajemen Keuangan.</p>
+            <p style="font-size: 0.8em; margin-top: 5px;">Laporan ini disusun sesuai dengan Standar Akuntansi Keuangan (SAK) yang berlaku di Indonesia.</p>
+        </div>
+    </div>
+</body>
+</html>
